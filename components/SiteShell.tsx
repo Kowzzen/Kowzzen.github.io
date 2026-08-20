@@ -25,7 +25,7 @@ export function SiteShell({ children, locale }: SiteShellProps) {
           <Link className={locale === 'en' ? 'active' : ''} href="/en" hrefLang="en">EN</Link>
         </div>
       </header>
-      <main>{children}</main>
+      <main id="main-content">{children}</main>
       <footer className="site-footer">
         <div>
           <strong>LoopPocket</strong>
