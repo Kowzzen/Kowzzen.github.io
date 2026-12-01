@@ -32,57 +32,50 @@ export const copy: Record<Locale, SiteCopy> = {
     languageName: 'Français',
     nav: { home: 'Accueil', privacy: 'Confidentialité', terms: 'Conditions', support: 'Assistance' },
     privacy: {
-      title: 'Politique de confidentialité',
-      intro: 'Cette politique explique simplement les données utilisées par LoopPocket et les choix disponibles.',
-      updated: `Dernière mise à jour : ${updatedAt}`,
-      sections: [
+      "title": "Politique de confidentialité",
+      "intro": "Vos sons restent sur votre iPhone. Cette politique explique les données utilisées pour faire fonctionner et améliorer LoopPocket.",
+      "updated": "Dernière mise à jour : 1 décembre 2026",
+      "sections": [
         {
-          title: '1. Éditeur et contact',
-          paragraphs: [
-            'LoopPocket est publié indépendamment.',
-            'Pour toute question relative à la confidentialité : looppocketapp@gmail.com.',
-          ],
+          "title": "1. Votre bibliothèque",
+          "paragraphs": [
+            "Aucun compte à créer n’est nécessaire. Vos loops, fichiers audio, images, titres et playlists sont enregistrés sur votre iPhone. LoopPocket ne sauvegarde pas cette bibliothèque sur ses serveurs.",
+            "Vous pouvez supprimer vos loops dans l’app. Désinstaller LoopPocket supprime les données locales de l’app."
+          ]
         },
         {
-          title: '2. Données conservées sur l’iPhone',
-          bullets: [
-            'Aucun compte utilisateur n’est nécessaire.',
-            'Vos loops, fichiers audio, images, titres et playlists sont conservés localement sur votre iPhone.',
-            'LoopPocket ne propose pas de sauvegarde cloud de ces médias.',
-            'Vous pouvez supprimer vos loops dans l’app ou supprimer toutes les données locales en désinstallant LoopPocket.',
-          ],
+          "title": "2. Données utilisées par l’app",
+          "bullets": [
+            "Un identifiant technique et les informations sur vos imports servent à gérer votre limite d’imports et votre bonus feedback.",
+            "Les informations d’achat et votre statut Unlimited servent à activer et restaurer votre accès. Apple traite les paiements ; LoopPocket ne reçoit pas votre numéro de carte bancaire.",
+            "Des événements d’usage, comme les étapes de découverte de l’app, les imports ou les lectures, nous aident à améliorer LoopPocket. Les diagnostics d’erreur et les informations techniques, notamment sur l’appareil et la connexion, nous aident à corriger les problèmes.",
+            "Si vous nous contactez par e-mail, nous recevons votre adresse et le contenu de votre message pour traiter votre demande."
+          ]
         },
         {
-          title: '3. Services externes et permissions',
-          paragraphs: [
-            'Selon la fonction utilisée, LoopPocket peut transmettre un lien TikTok au service nécessaire à l’import, une signature audio à ShazamKit pour rechercher un morceau, ou les informations d’achat nécessaires à Apple et RevenueCat.',
-            'LoopPocket accède à Photos ou au presse-papiers seulement lorsque vous utilisez la fonction correspondante et selon les autorisations proposées par iOS.',
-            'LoopPocket ne vend pas vos données et n’utilise pas ces services pour la publicité ou le suivi entre applications.',
-          ],
+          "title": "3. Imports, permissions et prestataires",
+          "paragraphs": [
+            "Les liens que vous choisissez d’importer sont transmis aux services nécessaires pour récupérer leur contenu. La lecture de contenus externes peut également transmettre des informations de connexion à leur fournisseur. La reconnaissance d’un morceau utilise une signature audio envoyée au service Apple correspondant.",
+            "L’accès à Photos et au presse-papiers intervient lorsque vous utilisez la fonction concernée, selon les permissions iOS.",
+            "Nous utilisons des prestataires pour l’hébergement, les achats, les statistiques et les diagnostics. Selon le service, les données peuvent être traitées en dehors de votre pays, notamment en Europe ou aux États-Unis.",
+            "Nous ne vendons pas vos données et ne les utilisons pas pour de la publicité ciblée ou du suivi publicitaire entre applications."
+          ]
         },
         {
-          title: '4. Achats et assistance',
-          paragraphs: [
-            'Les achats sont facturés par Apple. LoopPocket ne reçoit jamais votre numéro de carte bancaire. RevenueCat traite uniquement les informations nécessaires à la validation et à la restauration des achats.',
-            'Si vous écrivez à looppocketapp@gmail.com, votre adresse email et votre message sont utilisés uniquement pour répondre à votre demande.',
-          ],
+          "title": "4. Conservation et vos choix",
+          "paragraphs": [
+            "Votre bibliothèque locale reste disponible jusqu’à sa suppression. La durée de conservation des données traitées par nos services et prestataires dépend de leur utilité pour le fonctionnement, l’assistance et la correction des erreurs, ainsi que des obligations légales applicables.",
+            "Vous pouvez gérer les permissions dans les réglages iOS. Pour demander l’accès, la correction ou la suppression de données vous concernant, ou vous opposer à leur utilisation lorsque ce droit s’applique, écrivez à looppocketapp@gmail.com. Une suppression ne résilie pas un abonnement Apple : celui-ci se gère dans les réglages de votre compte Apple."
+          ]
         },
         {
-          title: '5. Vos choix et vos droits',
-          paragraphs: [
-            'Vous pouvez retirer les permissions de LoopPocket dans les réglages iOS.',
-            'Vous pouvez demander l’accès, la correction ou la suppression de données liées au support ou aux achats en écrivant à looppocketapp@gmail.com.',
-            'Si vous résidez en France, vous pouvez également contacter la CNIL sur cnil.fr.',
-          ],
-        },
-        {
-          title: '6. Site et mises à jour',
-          paragraphs: [
-            'Ce site n’utilise ni publicité, ni analytics, ni formulaire de suivi.',
-            'Cette politique peut évoluer avec LoopPocket. Sa date de mise à jour sera modifiée lorsque cela sera nécessaire.',
-          ],
-        },
-      ],
+          "title": "5. Contact et mises à jour",
+          "paragraphs": [
+            "LoopPocket est publié indépendamment. Pour toute question de confidentialité : looppocketapp@gmail.com. Vous pouvez également contacter votre autorité de protection des données, notamment la CNIL en France (cnil.fr).",
+            "Ce site n’ajoute ni publicité ni outil de mesure d’audience. Son hébergeur peut traiter les données de connexion nécessaires à son fonctionnement. Cette politique est mise à jour lorsque nos pratiques évoluent."
+          ]
+        }
+      ]
     },
     terms: {
       title: 'Conditions d’utilisation',
@@ -154,57 +147,50 @@ export const copy: Record<Locale, SiteCopy> = {
     languageName: 'English',
     nav: { home: 'Home', privacy: 'Privacy', terms: 'Terms', support: 'Support' },
     privacy: {
-      title: 'Privacy Policy',
-      intro: 'This policy simply explains the data used by LoopPocket and the choices available to you.',
-      updated: `Last updated: ${updatedAtEn}`,
-      sections: [
+      "title": "Privacy Policy",
+      "intro": "Your sounds stay on your iPhone. This policy explains the data used to operate and improve LoopPocket.",
+      "updated": "Last updated: December 1, 2026",
+      "sections": [
         {
-          title: '1. Publisher and contact',
-          paragraphs: [
-            'LoopPocket is independently published.',
-            'For privacy questions or requests: looppocketapp@gmail.com.',
-          ],
+          "title": "1. Your library",
+          "paragraphs": [
+            "You do not need to create an account. Your loops, audio files, images, titles and playlists are stored on your iPhone. LoopPocket does not back up this library on its servers.",
+            "You can delete loops in the app. Uninstalling LoopPocket removes the app’s local data."
+          ]
         },
         {
-          title: '2. Data stored on your iPhone',
-          bullets: [
-            'No user account is required.',
-            'Your loops, audio files, images, titles and playlists are stored locally on your iPhone.',
-            'LoopPocket does not provide cloud backup for this media.',
-            'You can delete loops in the app or remove all local data by uninstalling LoopPocket.',
-          ],
+          "title": "2. Data used by the app",
+          "bullets": [
+            "A technical identifier and information about your imports are used to manage your import allowance and feedback bonus.",
+            "Purchase information and your Unlimited status are used to activate and restore access. Apple processes payments; LoopPocket does not receive your payment card number.",
+            "Usage events, such as onboarding steps, imports and playback, help us improve LoopPocket. Error diagnostics and technical information, including device and connection information, help us fix problems.",
+            "If you contact us by email, we receive your address and message to handle your request."
+          ]
         },
         {
-          title: '3. External services and permissions',
-          paragraphs: [
-            'Depending on the feature you use, LoopPocket may send a TikTok link to the service needed for import, an audio signature to ShazamKit to identify a track, or purchase information required by Apple and RevenueCat.',
-            'LoopPocket accesses Photos or clipboard content only when you use the related feature and according to the permissions offered by iOS.',
-            'LoopPocket does not sell your data or use these services for advertising or cross-app tracking.',
-          ],
+          "title": "3. Imports, permissions and service providers",
+          "paragraphs": [
+            "Links you choose to import are sent to the services needed to retrieve their content. Playing external content may also send connection information to its provider. Track recognition uses an audio signature sent to the relevant Apple service.",
+            "Photos and clipboard access occur when you use the relevant feature, subject to iOS permissions.",
+            "We use service providers for hosting, purchases, analytics and diagnostics. Depending on the service, data may be processed outside your country, including in Europe or the United States.",
+            "We do not sell your data or use it for targeted advertising or advertising tracking across apps."
+          ]
         },
         {
-          title: '4. Purchases and support',
-          paragraphs: [
-            'Apple processes payments. LoopPocket never receives your payment card number. RevenueCat processes only the information needed to validate and restore purchases.',
-            'If you email looppocketapp@gmail.com, your email address and message are used only to answer your request.',
-          ],
+          "title": "4. Retention and your choices",
+          "paragraphs": [
+            "Your local library remains available until you delete it. Retention of data processed by our services and providers depends on its purpose for operating the app, providing support and fixing errors, as well as applicable legal obligations.",
+            "You can manage permissions in iOS Settings. To request access, correction or deletion of data about you, or object to its use where applicable, email looppocketapp@gmail.com. Deletion does not cancel an Apple subscription; manage it in your Apple account settings."
+          ]
         },
         {
-          title: '5. Your choices and rights',
-          paragraphs: [
-            'You can withdraw LoopPocket permissions in iOS Settings.',
-            'You may request access, correction or deletion of data related to support or purchases by emailing looppocketapp@gmail.com.',
-            'If you are in France, you may also contact the CNIL at cnil.fr.',
-          ],
-        },
-        {
-          title: '6. Website and updates',
-          paragraphs: [
-            'This website uses no advertising, analytics or tracking forms.',
-            'This policy may change with LoopPocket. The update date will be revised whenever necessary.',
-          ],
-        },
-      ],
+          "title": "5. Contact and updates",
+          "paragraphs": [
+            "LoopPocket is independently published. For privacy questions: looppocketapp@gmail.com. You can also contact your data protection authority, including the CNIL in France (cnil.fr).",
+            "This website adds no advertising or audience analytics tools. Its hosting provider may process connection data needed to operate the site. We update this policy when our practices change."
+          ]
+        }
+      ]
     },
     terms: {
       title: 'Terms of Use',
@@ -273,3 +259,4 @@ export const copy: Record<Locale, SiteCopy> = {
     footer: 'LoopPocket is an independent app.',
   },
 };
+
