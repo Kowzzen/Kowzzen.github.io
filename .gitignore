@@ -6,3 +6,8 @@ dist/
 .DS_Store
 *.log
 *.tsbuildinfo
+
+# Notes de travail locales, hors site public
+PRODUCT.md
+DESIGN.md
+.impeccable/
