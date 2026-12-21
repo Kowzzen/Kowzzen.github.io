@@ -37,7 +37,7 @@ const homeCopy = {
     ],
     privacy: {
       title: 'Your sounds stay yours.',
-      body: 'No account. No cloud library. No ads. Your loops and covers stay stored locally on your iPhone.',
+      body: 'Listen without an account or ads. Audio files stay on your iPhone. You choose which links to share or back up in supported versions.',
     },
     close: {
       title: 'That sound you keep looking for? Keep it once.',
@@ -75,7 +75,7 @@ const homeCopy = {
     ],
     privacy: {
       title: 'Vos sons restent à vous.',
-      body: 'Aucun compte. Aucune bibliothèque cloud. Aucune publicité. Vos loops et covers restent stockés localement sur votre iPhone.',
+      body: 'Écoutez sans compte et sans publicité. Vos fichiers audio restent sur votre iPhone. Selon votre version, vous pouvez partager ou sauvegarder des liens.',
     },
     close: {
       title: 'Ce son que vous cherchez toujours ? Gardez-le une fois.',

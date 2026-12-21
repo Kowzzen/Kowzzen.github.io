@@ -22,14 +22,29 @@ export function LegalPage({ intro, sections, title, updated }: { intro: string; 
   );
 }
 
+const legalLinks: Record<string, string> = {
+  'looppocketapp@gmail.com': 'mailto:looppocketapp@gmail.com',
+  'licence standard d’Apple': 'https://www.apple.com/legal/internet-services/itunes/dev/stdeula/',
+  'Apple’s standard license': 'https://www.apple.com/legal/internet-services/itunes/dev/stdeula/',
+  'CNIL': 'https://www.cnil.fr/',
+  'GitHub Pages': 'https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement',
+  'ShazamKit': 'https://developer.apple.com/shazamkit/',
+  'Supabase': 'https://supabase.com/privacy',
+  'RevenueCat': 'https://www.revenuecat.com/privacy/',
+  'PostHog': 'https://posthog.com/privacy',
+  'Sentry': 'https://sentry.io/privacy/',
+  'TikWM': 'https://www.tikwm.com/privacy.html',
+  'Expo': 'https://expo.dev/privacy',
+};
+
+const linkPattern = new RegExp('(' + Object.keys(legalLinks)
+  .map(label => label.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'))
+  .join('|') + ')', 'g');
+
 function linkify(text: string) {
-  const tokens = text.split(/(looppocketapp@gmail\.com|tikwm\.com\/privacy\.html|revenuecat\.com\/privacy|cnil\.fr|apple\.com\/legal\/internet-services\/itunes\/dev\/stdeula\/)/g);
-  return tokens.map((token) => {
-    if (token === 'looppocketapp@gmail.com') return <a href="mailto:looppocketapp@gmail.com" key={token}>{token}</a>;
-    if (token === 'tikwm.com/privacy.html') return <a href="https://www.tikwm.com/privacy.html" key={token} rel="noreferrer" target="_blank">{token}</a>;
-    if (token === 'revenuecat.com/privacy') return <a href="https://www.revenuecat.com/privacy/" key={token} rel="noreferrer" target="_blank">{token}</a>;
-    if (token === 'cnil.fr') return <a href="https://www.cnil.fr/" key={token} rel="noreferrer" target="_blank">{token}</a>;
-    if (token.startsWith('apple.com/')) return <a href={`https://www.${token}`} key={token} rel="noreferrer" target="_blank">{token}</a>;
-    return token;
-  });
+  const tokens = text.split(linkPattern);
+  return tokens.map((token, index) => index % 2 === 0
+    ? token
+    : <a href={legalLinks[token]} key={index} rel="noreferrer">{token}</a>
+  );
 }

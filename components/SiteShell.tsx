@@ -1,12 +1,12 @@
 import Link from 'next/link';
 
 import { copy, type Locale } from '@/lib/content';
+import { LanguageSwitch } from './LanguageSwitch';
 
 type SiteShellProps = { children: React.ReactNode; locale: Locale };
 
 export function SiteShell({ children, locale }: SiteShellProps) {
   const content = copy[locale];
-  const alternate = locale === 'fr' ? 'en' : 'fr';
 
   return (
     <div className="site-shell">
@@ -18,12 +18,10 @@ export function SiteShell({ children, locale }: SiteShellProps) {
         <nav aria-label={locale === 'fr' ? 'Navigation principale' : 'Main navigation'} className="nav-links">
           <Link href={`/${locale}`}>{content.nav.home}</Link>
           <Link href={`/${locale}/privacy`}>{content.nav.privacy}</Link>
+          <Link href={`/${locale}/terms`}>{content.nav.terms}</Link>
           <Link href={`/${locale}/support`}>{content.nav.support}</Link>
         </nav>
-        <div className="language-switch" aria-label="Language">
-          <Link className={locale === 'fr' ? 'active' : ''} href="/fr" hrefLang="fr">FR</Link>
-          <Link className={locale === 'en' ? 'active' : ''} href="/en" hrefLang="en">EN</Link>
-        </div>
+        <LanguageSwitch locale={locale} />
       </header>
       <main id="main-content">{children}</main>
       <footer className="site-footer">
