@@ -26,10 +26,11 @@ async function fixEnglishLanguage(directory) {
     if (!entry.name.endsWith('.html') && !entry.name.endsWith('.txt')) continue;
 
     const original = await readFile(path, 'utf8');
+    // Only the document language changes. Language links keep their own lang.
     const corrected = original
-      .replaceAll('lang="fr"', 'lang="en"')
-      .replaceAll('"lang":"fr"', '"lang":"en"')
-      .replaceAll('\\"lang\\":\\"fr\\"', '\\"lang\\":\\"en\\"');
+      .replace('<html lang="fr"', '<html lang="en"')
+      .replaceAll('"html",null,{"lang":"fr"', '"html",null,{"lang":"en"')
+      .replaceAll('\\"html\\",null,{\\"lang\\":\\"fr\\"', '\\"html\\",null,{\\"lang\\":\\"en\\"');
 
     if (corrected !== original) await writeFile(path, corrected, 'utf8');
   }

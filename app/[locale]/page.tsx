@@ -3,25 +3,24 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 
 import { HomeParallax } from '@/components/HomeParallax';
-import { isLocale, type Locale } from '@/lib/content';
+import { copy, isLocale, type Locale } from '@/lib/content';
 
 const APP_STORE_URL = 'https://apps.apple.com/fr/app/looppocket-save-your-sounds/id6790957200?uo=4';
 
 const homeCopy = {
   en: {
     skip: 'Skip to content',
-    nav: { process: 'How it works', proof: 'Inside the app', download: 'Get the app' },
+    nav: { process: 'How it works', proof: 'Inside the app', download: 'App Store' },
     hero: {
       title: ['Keep the moment.', 'Lose the scroll.'],
-      lead: 'Turn videos and copied TikTok links into personal audio loops you can find, organize, and replay anytime.',
-      status: 'Available now for iPhone',
+      lead: 'Turn your audio files, videos and TikTok links into loops. Keep your favorite parts together and listen offline.',
     },
     process: {
-      title: 'From video to loop in three moves.',
+      title: 'Make a loop in three steps.',
       lead: 'The sound you saved stops being buried in a feed. It becomes yours to replay.',
       steps: [
-        { title: 'Bring it in', body: 'Choose a video or paste the TikTok link you copied.' },
-        { title: 'Pick the moment', body: 'Keep exactly the part you want to hear again.' },
+        { title: 'Bring it in', body: 'Choose an audio file or video, or paste a TikTok link.' },
+        { title: 'Pick the moment', body: 'Trim a local file or keep the full sound from a link.' },
         { title: 'Press replay', body: 'Your loop is ready offline and in the background.' },
       ],
     },
@@ -37,30 +36,28 @@ const homeCopy = {
     ],
     privacy: {
       title: 'Your sounds stay yours.',
-      body: 'Listen without an account or ads. Audio files stay on your iPhone. You choose which links to share or back up in supported versions.',
+      body: 'Listen without an account or ads. Your audio files stay on your device. You choose which links to share in Explore or back up privately.',
     },
     close: {
       title: 'That sound you keep looking for? Keep it once.',
-      body: 'Start with five loops for free, then decide if LoopPocket deserves a permanent place on your iPhone.',
+      body: 'Import audio files for free, with no limit. You also get 10 free imports a week across videos and TikTok links.',
     },
     store: 'Download on the App Store',
-    footer: 'Personal audio loops for iPhone.',
   },
   fr: {
     skip: 'Aller au contenu',
-    nav: { process: 'Comment ça marche', proof: 'Dans l’app', download: 'Obtenir l’app' },
+    nav: { process: 'Comment ça marche', proof: 'Dans l’app', download: 'App Store' },
     hero: {
       title: ['Gardez le moment.', 'Oubliez le scroll.'],
-      lead: 'Transformez vos vidéos et liens TikTok copiés en loops audio personnelles, faciles à retrouver, classer et réécouter.',
-      status: 'Disponible maintenant sur iPhone',
+      lead: 'Transformez vos fichiers audio, vidéos et liens TikTok en boucles. Retrouvez vos passages préférés et écoutez-les hors ligne.',
     },
     process: {
-      title: 'De la vidéo au loop en trois gestes.',
-      lead: 'Le son que vous aviez sauvegardé ne reste plus perdu dans un fil. Il devient vraiment réécoutable.',
+      title: 'Une boucle en trois gestes.',
+      lead: 'Retrouvez le son que vous aimez sans parcourir tout votre fil.',
       steps: [
-        { title: 'Importez', body: 'Choisissez une vidéo ou collez le lien TikTok que vous avez copié.' },
-        { title: 'Gardez le moment', body: 'Sélectionnez exactement la partie que vous voulez réécouter.' },
-        { title: 'Relancez', body: 'Votre loop est prêt, hors ligne et en arrière-plan.' },
+        { title: 'Importez', body: 'Choisissez un fichier audio, une vidéo ou collez un lien TikTok.' },
+        { title: 'Gardez le moment', body: 'Découpez un fichier local ou gardez le son complet d’un lien.' },
+        { title: 'Relancez', body: 'Écoutez votre boucle hors ligne, même en arrière-plan.' },
       ],
     },
     proof: [
@@ -75,14 +72,13 @@ const homeCopy = {
     ],
     privacy: {
       title: 'Vos sons restent à vous.',
-      body: 'Écoutez sans compte et sans publicité. Vos fichiers audio restent sur votre iPhone. Selon votre version, vous pouvez partager ou sauvegarder des liens.',
+      body: 'Écoutez sans compte et sans publicité. Vos fichiers audio restent sur votre appareil. Vous choisissez les liens à partager dans Explore ou à sauvegarder en privé.',
     },
     close: {
       title: 'Ce son que vous cherchez toujours ? Gardez-le une fois.',
-      body: 'Commencez avec cinq loops gratuites, puis décidez si LoopPocket mérite sa place sur votre iPhone.',
+      body: 'Importez gratuitement autant de fichiers audio que vous voulez. Vous avez aussi droit à 10 imports gratuits par semaine pour les vidéos et les liens TikTok réunis.',
     },
     store: 'Télécharger dans l’App Store',
-    footer: 'Vos loops audio personnelles sur iPhone.',
   },
 } as const;
 
@@ -114,9 +110,9 @@ function StoreButton({ label, compact = false }: { label: string; compact?: bool
 
 function LocaleLinks({ locale }: { locale: Locale }) {
   return (
-    <div aria-label="Language" className="marketing-locales">
-      <Link aria-current={locale === 'fr' ? 'page' : undefined} href="/fr" hrefLang="fr">FR</Link>
-      <Link aria-current={locale === 'en' ? 'page' : undefined} href="/en" hrefLang="en">EN</Link>
+    <div aria-label={locale === 'fr' ? 'Langue' : 'Language'} className="marketing-locales">
+      <Link aria-current={locale === 'fr' ? 'page' : undefined} href="/fr" hrefLang="fr" lang="fr">FR</Link>
+      <Link aria-current={locale === 'en' ? 'page' : undefined} href="/en" hrefLang="en" lang="en">EN</Link>
     </div>
   );
 }
@@ -127,7 +123,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const content = homeCopy[locale];
   return {
     title: locale === 'fr' ? 'Gardez vos sons préférés' : 'Keep your favorite sounds',
-    description: content.hero.lead,
+    description: `${content.hero.lead} ${copy[locale].availability}`,
   };
 }
 
@@ -162,10 +158,10 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
             <h1>{content.hero.title.map((line) => <span key={line}>{line}</span>)}</h1>
             <p>{content.hero.lead}</p>
             <StoreButton label={content.store} />
-            <span className="availability"><i aria-hidden="true" />{content.hero.status}</span>
+            <span className="availability"><i aria-hidden="true" />{copy[locale].availability}</span>
           </div>
 
-          <div aria-label={locale === 'fr' ? 'Captures actuelles de LoopPocket' : 'Current LoopPocket screenshots'} className="contact-sheet">
+          <div aria-label={locale === 'fr' ? 'Captures de LoopPocket sur iPhone' : 'LoopPocket screenshots on iPhone'} className="contact-sheet">
             {screenshotCards.map((card, index) => (
               <figure className={`contact-print contact-print--${index + 1}`} key={card.file}>
                 <figcaption><span>{card.code}</span><span>0{index + 1} / 05</span></figcaption>
@@ -258,12 +254,13 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       <footer className="marketing-footer">
         <div>
           <strong>LoopPocket</strong>
-          <span>{content.footer}</span>
+          <span>{copy[locale].footer}</span>
         </div>
         <div>
           <Link href={`/${locale}/privacy`}>{locale === 'fr' ? 'Confidentialité' : 'Privacy'}</Link>
           <Link href={`/${locale}/terms`}>{locale === 'fr' ? 'Conditions' : 'Terms'}</Link>
-          <Link href={`/${locale}/support`}>{locale === 'fr' ? 'Assistance' : 'Support'}</Link>
+          <Link href={`/${locale}/support`}>{copy[locale].nav.support}</Link>
+          <Link href={`/${locale}/delete-account`}>{copy[locale].nav.deletion}</Link>
         </div>
       </footer>
     </div>

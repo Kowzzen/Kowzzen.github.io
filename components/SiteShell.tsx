@@ -27,12 +27,13 @@ export function SiteShell({ children, locale }: SiteShellProps) {
       <footer className="site-footer">
         <div>
           <strong>LoopPocket</strong>
-          <p>{locale === 'fr' ? 'Vos loops audio personnelles sur iPhone.' : 'Personal audio loops for iPhone.'}</p>
+          <p>{content.footer}</p>
         </div>
         <div className="footer-links">
           <Link href={`/${locale}/privacy`}>{content.nav.privacy}</Link>
           <Link href={`/${locale}/terms`}>{content.nav.terms}</Link>
           <Link href={`/${locale}/support`}>{content.nav.support}</Link>
+          <Link href={`/${locale}/delete-account`}>{content.nav.deletion}</Link>
           <a href="mailto:looppocketapp@gmail.com">looppocketapp@gmail.com</a>
         </div>
       </footer>

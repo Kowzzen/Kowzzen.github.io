@@ -4,7 +4,7 @@ import './globals.css';
 
 export const metadata: Metadata = {
   title: { default: 'LoopPocket | Personal audio loops', template: '%s · LoopPocket' },
-  description: 'Keep your favorite sounds close with personal audio loops for iPhone.',
+  description: 'Save your favorite sounds and play them on repeat with LoopPocket.',
   icons: { icon: '/icon.png', apple: '/icon.png' },
 };
 
